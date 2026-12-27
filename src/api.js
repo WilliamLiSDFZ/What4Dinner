@@ -83,6 +83,19 @@ export async function getFamily() {
   return res.json()
 }
 
+// Issues a one-time code, valid for 24 hours, that lets another user join the
+// caller's family. Every call mints another live code, so do not fire it
+// speculatively. Resolves to { code, expiresAt }. A 503 means the code store is
+// unreachable.
+export async function createFamilyInvite() {
+  const res = await apiFetch(`${BASE_URL}/family/invite`, {
+    method: 'POST',
+    headers: authHeaders(),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.json()
+}
+
 // Ingredients belong to the caller's family, resolved from the JWT, so there is
 // nothing to pass in. Newest first.
 export async function getIngredients() {

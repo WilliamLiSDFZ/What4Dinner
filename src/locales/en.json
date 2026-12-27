@@ -127,7 +127,13 @@
     "loading": "Loading family…",
     "error": "Couldn't load family: {{message}}",
     "empty": "No family members yet.",
-    "you": "You"
+    "you": "You",
+    "inviteTitle": "Invite a family member",
+    "inviteHint": "Share this code with the person you want to add. It works once.",
+    "inviteExpires": "Expires {{time}}",
+    "inviteClose": "Close",
+    "inviteError": "Couldn't create an invite code: {{message}}",
+    "inviteUnavailable": "Invite codes are unavailable right now. Please try again later."
   },
   "addDish": {
     "return": "Return",

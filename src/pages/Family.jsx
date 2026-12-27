@@ -1,14 +1,17 @@
 import { useState, useEffect, useContext } from 'react'
 import { useTranslation } from 'react-i18next'
-import { getFamily } from '../api'
+import { createFamilyInvite, getFamily } from '../api'
 import { UserContext } from '../UserContext'
 
 export default function Family() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { user } = useContext(UserContext)
   const [family, setFamily] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [invite, setInvite] = useState(null)
+  const [inviting, setInviting] = useState(false)
+  const [inviteError, setInviteError] = useState(null)
 
   useEffect(() => {
     let active = true
@@ -18,6 +21,27 @@ export default function Family() {
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])
+
+  useEffect(() => {
+    if (!invite) return
+    const onKeyDown = (e) => { if (e.key === 'Escape') setInvite(null) }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [invite])
+
+  const handleInvite = async () => {
+    setInviting(true)
+    setInviteError(null)
+    try {
+      setInvite(await createFamilyInvite())
+    } catch (err) {
+      setInviteError(err.message === 'HTTP 503'
+        ? t('family.inviteUnavailable')
+        : t('family.inviteError', { message: err.message }))
+    } finally {
+      setInviting(false)
+    }
+  }
 
   const members = family?.members ?? []
 
@@ -39,10 +63,43 @@ export default function Family() {
               {user && member.id === user.id && <span className="family-you">{t('family.you')}</span>}
             </div>
           ))}
-          {/* No endpoint to invite or add a member yet — the card is a placeholder. */}
-          <div className="family-card family-add-card" onClick={() => {}}>
-            <div className="family-avatar family-add-avatar"><i className="bi-plus-lg" /></div>
+          {/* Disabled in flight: every request issues another live code. */}
+          <button
+            type="button"
+            className="family-card family-add-card"
+            disabled={inviting}
+            onClick={handleInvite}
+          >
+            <span className="family-avatar family-add-avatar">
+              {inviting ? <span className="spinner" /> : <i className="bi-plus-lg" />}
+            </span>
             <span className="family-name">{t('family.addMember')}</span>
+          </button>
+        </div>
+      )}
+      {inviteError && <p className="menu-status menu-error" role="alert">{inviteError}</p>}
+      {invite && (
+        <div
+          className="modal-overlay"
+          onClick={(e) => { if (e.target === e.currentTarget) setInvite(null) }}
+        >
+          <div className="modal-box" role="dialog" aria-modal="true" aria-label={t('family.inviteTitle')}>
+            <h2>{t('family.inviteTitle')}</h2>
+            <p>{t('family.inviteHint')}</p>
+            <div className="invite-code">{invite.code}</div>
+            <p>
+              {t('family.inviteExpires', {
+                time: new Date(invite.expiresAt).toLocaleString(i18n.language, {
+                  dateStyle: 'medium',
+                  timeStyle: 'short',
+                }),
+              })}
+            </p>
+            <div className="modal-actions">
+              <button type="button" className="modal-confirm" autoFocus onClick={() => setInvite(null)}>
+                {t('family.inviteClose')}
+              </button>
+            </div>
           </div>
         </div>
       )}

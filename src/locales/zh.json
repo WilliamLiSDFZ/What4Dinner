@@ -127,7 +127,13 @@
     "loading": "正在加载家庭…",
     "error": "无法加载家庭：{{message}}",
     "empty": "还没有家庭成员。",
-    "you": "我"
+    "you": "我",
+    "inviteTitle": "邀请家庭成员",
+    "inviteHint": "把邀请码发给想添加的人，仅可使用一次。",
+    "inviteExpires": "有效期至 {{time}}",
+    "inviteClose": "关闭",
+    "inviteError": "无法创建邀请码：{{message}}",
+    "inviteUnavailable": "暂时无法生成邀请码，请稍后再试。"
   },
   "addDish": {
     "return": "返回",
