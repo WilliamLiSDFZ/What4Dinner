@@ -914,8 +914,21 @@
   color: var(--text);
 }
 
-.family-subtitle {
+.family-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   margin: -16px 0 24px;
+}
+
+/* Keeps the button on the right when the family has no name. */
+.family-header .shopping-clear {
+  margin-left: auto;
+}
+
+.family-subtitle {
+  margin: 0;
   font-size: 15px;
   color: var(--text);
 }
@@ -1127,6 +1140,9 @@
 }
 
 .invite-code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 20px;
   padding: 16px;
   font-size: 28px;
@@ -1136,8 +1152,28 @@
   color: var(--accent);
   background: var(--accent-bg);
   border-radius: 8px;
+}
+
+.invite-code-text {
+  flex: 1;
   -webkit-user-select: all;
   user-select: all;
+}
+
+.invite-copy {
+  display: flex;
+  padding: 8px;
+  font-size: 18px;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: var(--accent-bg);
+  }
 }
 
 .family-add-avatar {

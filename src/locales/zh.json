@@ -133,7 +133,21 @@
     "inviteExpires": "有效期至 {{time}}",
     "inviteClose": "关闭",
     "inviteError": "无法创建邀请码：{{message}}",
-    "inviteUnavailable": "暂时无法生成邀请码，请稍后再试。"
+    "inviteUnavailable": "暂时无法生成邀请码，请稍后再试。",
+    "copy": "复制邀请码",
+    "copied": "已复制",
+    "copyFailed": "复制失败，请手动选择并复制邀请码。",
+    "join": "加入其他家庭",
+    "joinTitle": "加入其他家庭",
+    "joinWarning": "您将离开当前家庭。您的菜谱会留在原家庭，您对其菜谱的点赞和收藏会被移除。如果您是最后一名成员，原家庭及其所有菜谱将被永久删除。",
+    "joinCode": "邀请码",
+    "joinCancel": "取消",
+    "joinSubmit": "加入",
+    "joining": "正在加入…",
+    "joinInvalid": "邀请码无效、已过期或已被使用。",
+    "joinAlready": "您已经在这个家庭中。",
+    "joinUnavailable": "暂时无法加入家庭，请稍后再试。",
+    "joinError": "无法加入家庭：{{message}}"
   },
   "addDish": {
     "return": "返回",

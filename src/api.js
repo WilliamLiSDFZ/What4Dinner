@@ -96,6 +96,20 @@ export async function createFamilyInvite() {
   return res.json()
 }
 
+// Redeems an invite code and moves the caller into that family. Destructive: if
+// the caller was the last member, the old family is deleted with all its recipes.
+// A 404 means the code is unknown, expired or used; a 409 means the caller is
+// already in that family; a 503 means the code store is unreachable.
+export async function joinFamily(code) {
+  const res = await apiFetch(`${BASE_URL}/family/join`, {
+    method: 'POST',
+    headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code }),
+  })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.json()
+}
+
 // Ingredients belong to the caller's family, resolved from the JWT, so there is
 // nothing to pass in. Newest first.
 export async function getIngredients() {

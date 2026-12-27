@@ -133,7 +133,21 @@
     "inviteExpires": "Expires {{time}}",
     "inviteClose": "Close",
     "inviteError": "Couldn't create an invite code: {{message}}",
-    "inviteUnavailable": "Invite codes are unavailable right now. Please try again later."
+    "inviteUnavailable": "Invite codes are unavailable right now. Please try again later.",
+    "copy": "Copy code",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy the code. Select it and copy it by hand.",
+    "join": "Join another family",
+    "joinTitle": "Join another family",
+    "joinWarning": "You will leave your current family. Your recipes stay there, and your likes and favorites on its recipes are removed. If you are its last member, that family and all its recipes are permanently deleted.",
+    "joinCode": "Invite code",
+    "joinCancel": "Cancel",
+    "joinSubmit": "Join",
+    "joining": "Joining…",
+    "joinInvalid": "This code is invalid, expired or already used.",
+    "joinAlready": "You are already in this family.",
+    "joinUnavailable": "Joining is unavailable right now. Please try again later.",
+    "joinError": "Couldn't join the family: {{message}}"
   },
   "addDish": {
     "return": "Return",

@@ -185,7 +185,7 @@ export default function Layout() {
 
       <main className="main-content">
         <Outlet />
-        {pathname !== '/add' && (
+        {!['/add', '/family', '/settings'].includes(pathname) && (
           <button className="fab" onClick={() => navigate('/add')}>
             <i className="bi-plus-lg" /> {t('fab.addDish')}
           </button>
